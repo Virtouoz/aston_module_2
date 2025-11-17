@@ -15,17 +15,9 @@ public class DataGenerator {
 
     private static final Logger logger = Logger.getLogger(DataGenerator.class.getName());
 
-    private Path filePath;
+    private final Path filePath;
 
     public DataGenerator(Path filePath) {
-        this.filePath = filePath;
-    }
-
-    public Path getFilePath() {
-        return filePath;
-    }
-
-    public void setFilePath(Path filePath) {
         this.filePath = filePath;
     }
 

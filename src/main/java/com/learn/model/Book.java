@@ -18,19 +18,6 @@ public class Book {
         this.year = year;
     }
 
-    public static Book fromString(String line) {
-        String[] parts = line.split(";");
-        if (parts.length != 4) {
-            throw new IllegalArgumentException("Неверный формат книги: " + line);
-        }
-        return new Book(
-                parts[0].trim(),
-                parts[1].trim(),
-                Integer.parseInt(parts[2].trim()),
-                Integer.parseInt(parts[3].trim())
-        );
-    }
-
     public String getTitle() {
         return title;
     }
