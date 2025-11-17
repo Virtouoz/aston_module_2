@@ -12,8 +12,7 @@ public class Main {
     public static void main(String[] ignoredArgs) {
         String filePath = "src/main/resources/students.txt";
 
-        DataGenerator dg = new DataGenerator(Paths.get(filePath));
-        dg.generateIfNeeded();
+        new DataGenerator(Paths.get(filePath)).generateIfNeeded();
 
         StudentService studentService = new StudentServiceImpl();
         List<Student> students = studentService.loadStudentsFromFile(Paths.get(filePath));
