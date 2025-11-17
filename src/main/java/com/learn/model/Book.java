@@ -52,12 +52,12 @@ public class Book {
 
     @Override
     public String toString() {
-        return "Book{" +
+        return "\n Book{" +
                 "title='" + title + '\'' +
                 ", author='" + author + '\'' +
                 ", pages=" + pages +
                 ", year=" + year +
-                "}\n";
+                "}";
     }
 
     @Override

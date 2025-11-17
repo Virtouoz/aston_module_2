@@ -30,8 +30,8 @@ public class Student {
     @Override
     public String toString() {
         return "Student{" +
-                "books=" + books +
-                ", name='" + name + '\'' +
+                "name='" + name + '\'' +
+                ", books=\n" + books +
                 '}';
     }
 }
