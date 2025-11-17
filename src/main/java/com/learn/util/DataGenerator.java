@@ -31,6 +31,9 @@ public class DataGenerator {
     }
 
     public void generate() {
+        if(filePath == null || filePath.toString().isEmpty()) {
+            throw new DataGenerationException("File path is empty.");
+        }
         try {
             Files.createDirectories(filePath.getParent());
             StringBuilder sb = new StringBuilder();
@@ -59,17 +62,14 @@ public class DataGenerator {
             logger.warning("Путь к файлу не установлен!");
             return false;
         }
-
         if (!Files.exists(filePath)) {
             logger.info(String.format("Файл не найден: %s", filePath.toAbsolutePath()));
             return false;
         }
-
         if (!Files.isReadable(filePath)) {
             logger.info(String.format("Файл существует, но не читается: %s", filePath.toAbsolutePath()));
             return false;
         }
-
         try {
             parseFileSilently();
             logger.info("Файл успешно прочитан.");
@@ -95,12 +95,10 @@ public class DataGenerator {
             }
         }
 
-        if (!blocks.isEmpty() && blocks.getLast().isEmpty()) {
-            blocks.removeLast();
-        }
-
         if (blocks.isEmpty()) {
             throw new DataGenerationException("Файл пустой или содержит только пустые строки");
+        } else if (blocks.getLast().isEmpty()) {
+            blocks.removeLast();
         }
 
         blocks.forEach(el -> {
@@ -109,7 +107,6 @@ public class DataGenerator {
                     }
                 }
         );
-
     }
 
     private List<Student> getSampleStudents() {
