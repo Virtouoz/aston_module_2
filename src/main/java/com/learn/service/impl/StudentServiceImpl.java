@@ -1,5 +1,6 @@
 package com.learn.service.impl;
 
+import com.learn.exception.StudentParseException;
 import com.learn.model.Book;
 import com.learn.model.Student;
 import com.learn.service.StudentService;
@@ -12,6 +13,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.logging.Logger;
+import java.util.stream.Stream;
 
 public class StudentServiceImpl implements StudentService {
 
@@ -22,9 +24,9 @@ public class StudentServiceImpl implements StudentService {
         Objects.requireNonNull(filePath, "filePath не может быть null");
 
         List<List<String>> blocks = new ArrayList<>();
-        blocks.add(new ArrayList<>()); // первый блок
+        blocks.add(new ArrayList<>());
 
-        try (var lines = Files.lines(filePath)) {
+        try (Stream<String> lines = Files.lines(filePath)) {
             lines.forEach(line -> {
                 if (line.trim().isEmpty()) {
                     if (!blocks.getLast().isEmpty()) {
@@ -35,10 +37,9 @@ public class StudentServiceImpl implements StudentService {
                 }
             });
         } catch (IOException e) {
-            throw new RuntimeException("Ошибка чтения файла: " + filePath, e);
+            throw new StudentParseException(String.format("Ошибка чтения файла: %s", filePath), e);
         }
 
-        // Убираем последний пустой блок, если он есть
         if (!blocks.isEmpty() && blocks.getLast().isEmpty()) {
             blocks.removeLast();
         }
@@ -58,7 +59,7 @@ public class StudentServiceImpl implements StudentService {
                 .toList();
 
         if (books.size() < 5) {
-            throw new IllegalArgumentException("У студента " + name + " менее 5 книг!");
+            throw new StudentParseException("У студента " + name + " менее 5 книг!");
         }
 
         Student student = new Student();
@@ -69,7 +70,7 @@ public class StudentServiceImpl implements StudentService {
 
     private Book parseBook(String line) {
         String[] parts = line.split(";");
-        if (parts.length != 4) throw new IllegalArgumentException("Неверный формат книги: " + line);
+        if (parts.length != 4) throw new StudentParseException("Неверный формат книги: " + line);
         Book book = new Book();
         book.setTitle(parts[0].trim());
         book.setAuthor(parts[1].trim());
@@ -80,10 +81,6 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     public void performComplexStreamOperation(List<Student> students) {
-//        Remove this use of "Stream.peek". !!!
-//        logger.info("=== Список студентов ===");
-//        students.forEach(student -> logger.info(String.format("{%s}", student)));
-
         students.stream()
                 .peek(System.out::println)
                 .flatMap(student -> student.getBooks().stream())

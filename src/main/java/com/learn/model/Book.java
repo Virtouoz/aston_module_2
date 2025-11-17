@@ -57,7 +57,7 @@ public class Book {
                 ", author='" + author + '\'' +
                 ", pages=" + pages +
                 ", year=" + year +
-                '}';
+                "}\n";
     }
 
     @Override
