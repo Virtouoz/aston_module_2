@@ -84,7 +84,7 @@ public class StudentServiceImpl implements StudentService {
         students.stream()
                 .peek(System.out::println)
                 .flatMap(student -> student.getBooks().stream())
-                .sorted(Comparator.comparingInt(Book::getPages)) // по страницам
+                .sorted(Comparator.comparingInt(Book::getPages))
                 .distinct()
                 .filter(book -> book.getYear() > 2000)
                 .limit(3)
